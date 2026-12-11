@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+#include "parser.h"
+
 int main(void)
 {
     char *line = NULL;
@@ -23,7 +25,15 @@ int main(void)
             break;
         }
 
+        struct pipeline pipeline;
+        const char *error = parse_line(line, &pipeline);
+        if (error != NULL) {
+            fprintf(stderr, "minish: %s\n", error);
+            continue;
+        }
+
         fputs(line, stdout);
+        free_pipeline(&pipeline);
     }
 
     free(line);
